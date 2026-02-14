@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HGAL Academy: Temperature Control Lecture</title>
+    <!-- Google Fonts: Merriweather for that premium reading feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS for layout utility -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Design Variables */
+        :root {
+            --bg-dark: #0f1115;
+            --bg-gradient-start: #1a1d23;
+            --bg-gradient-end: #0a0a0a;
+            --text-primary: #e2e8f0;
+            --text-accent: #6ee7b7; /* Soft Mint/Cyan for emphasis */
+            --text-gold: #fbbf24;   /* Gold for warnings/key terms */
+            --font-main: 'Merriweather', serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(to bottom, var(--bg-gradient-start), var(--bg-gradient-end));
+            background-attachment: fixed;
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            font-size: 20px; /* Base size, scaled up to 26px in content */
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Scroll Progress Bar */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 100;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #6ee7b7, #3b82f6);
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        /* Text Reveal Animation */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-text.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typography Tweaks */
+        .lecture-text {
+            font-size: 24px; /* Approximating the requested large feel */
+        }
+        
+        @media (min-width: 768px) {
+            .lecture-text {
+                font-size: 26px; /* Exact size requested for desktop/tablets */
+            }
+        }
+
+        strong {
+            color: var(--text-accent);
+            font-weight: 700;
+        }
+
+        .highlight-term {
+            color: var(--text-gold);
+            font-style: italic;
+        }
+
+        /* VIP Button Animation */
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4); transform: scale(1); }
+            70% { box-shadow: 0 0 0 15px rgba(251, 191, 36, 0); transform: scale(1.05); }
+            100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); transform: scale(1); }
+        }
+
+        .vip-btn {
+            animation: pulse-glow 2s infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1d23;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6ee7b7;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Scroll Progress Indicator -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-3xl mx-auto px-6 py-12 pb-32">
+        
+        <!-- Logo Header -->
+        <div class="flex justify-center mb-12 reveal-text">
+            <img src="https://i.imgur.com/eP0BFrd.png" alt="HGAL Academy Logo" class="w-full max-w-[350px] object-contain drop-shadow-2xl">
+        </div>
+
+        <!-- Lecture Content -->
+        <div class="lecture-text space-y-10">
+
+            <!-- Introduction -->
+            <p class="reveal-text">
+                👋 <strong>Welcome to this lecture.</strong> Right now, we shall explore a fascinating aspect of the human body: <strong>Temperature Control</strong>. 
+            </p>
+
+            <p class="reveal-text">
+                Imagine your body is a machine. For it to work perfectly, it needs to stay at a specific warmth. <strong>Temperature</strong> is simply the state of heat or coldness within a substance—in this case, your body—which we measure against a standard scale.
+            </p>
+
+            <p class="reveal-text">
+                Your body temperature isn't random. It is the result of a balancing act between the <strong>heat produced</strong> by your body and the <strong>heat lost</strong> to the environment. Normally, the body maintains a relatively constant "core" temperature within the range of <strong>36°C – 37°C</strong>. 🌡️
+            </p>
+
+            <p class="reveal-text">
+                It maintains this range regardless of whether it is freezing cold or scorching hot outside. Because of this amazing ability, humans are classified as <strong>homothermic</strong> (or warm-blooded). This is the opposite of <strong>poikilothermic</strong> (cold-blooded) species, like lizards 🦎, whose body temperature goes up and down with the weather.
+            </p>
+
+            <!-- Heat Production & Dissipation -->
+            <p class="reveal-text text-yellow-400 font-bold mt-12 mb-4">
+                Let's now dive into Heat Production and Dissipation.
+            </p>
+
+            <p class="reveal-text">
+                Think of it like a bank account, but for heat. If you produce too much heat—for example, after exercising 🏃‍♂️—your body compensates by increasing heat loss, which is why you start <strong>sweating</strong>. On the flip side, if your body temperature falls, your body tries to conserve heat and produce more.
+            </p>
+
+            <p class="reveal-text">
+                Where does this heat come from? It is generated by chemical reactions within your cells. The more active a tissue is, the more heat it produces. The champions of heat production in your body are your <strong>muscles</strong> and your <strong>liver</strong>. 💪
+            </p>
+
+            <p class="reveal-text">
+                This heat production depends on cellular activity and biochemical reactions, known as <span class="highlight-term">metabolism</span>. It’s a cycle: as body temperature increases, metabolism speeds up. If body temperature decreases, cellular activity slows down, producing less heat.
+            </p>
+
+            <!-- Physical Processes -->
+            <p class="reveal-text">
+                Now, usually, we produce a bit too much heat, so the excess must be eliminated to keep us normal. The body dissipates (gets rid of) this excess heat using four physical processes. Let's look at them:
+            </p>
+
+            <p class="reveal-text">
+                1️⃣ <strong>Radiation:</strong> This is when heat energy travels from one object to another without touching. Heat moves in the form of rays. Think of how a heat lamp warms you up just by shining on you. ☀️
+            </p>
+
+            <p class="reveal-text">
+                2️⃣ <strong>Conduction:</strong> This is the transfer of heat between two objects that are actually <strong>touching</strong>. Heat always passes from the warmer object to the colder one. Think about how your skin feels cool when you jump into a cold swimming pool or touch an ice cube. 🧊
+            </p>
+
+            <p class="reveal-text">
+                3️⃣ <strong>Convection:</strong> This happens when air currents pass over a warm object and carry the heat away. This is exactly what happens when you sit in front of a fan 💨 or open a window to let the breeze in.
+            </p>
+
+            <p class="reveal-text">
+                4️⃣ <strong>Evaporation:</strong> Finally, if the temperature outside is equal to or hotter than your body, the first three methods won't work well. In that case, we rely completely on evaporation—sweating! 💧
+            </p>
+
+            <!-- Control Mechanism -->
+            <p class="reveal-text text-yellow-400 font-bold mt-12 mb-4">
+                Okay, let’s now move on to the Temperature Control Mechanism.
+            </p>
+
+            <p class="reveal-text">
+                How does your body know when to cool down or heat up? It has a "Thermostat" located in the brain, specifically in the <strong>hypothalamus</strong>. 🧠
+            </p>
+
+            <p class="reveal-text">
+                This thermostat keeps your body at a "set point," which changes very little—only about 1°C throughout the day. The hypothalamus gets information from two places: sensory nerve impulses from <strong>temperature receptors in your skin</strong>, and the temperature of the blood flowing directly through the brain.
+            </p>
+
+            <p class="reveal-text">
+                When the receptors in your skin feel heat or cold, they send messages to your brain (the cerebral cortex and hypothalamus). The cerebral cortex makes you <strong>consciously aware</strong> of the change. This leads to behavioral responses.
+            </p>
+
+            <p class="reveal-text">
+                For example, if you feel cold, you might voluntarily move around to generate heat or go inside a warm room. If it's hot, you might stop moving around and put on lighter clothes to let heat escape. 👕
+            </p>
+
+            <p class="reveal-text">
+                Meanwhile, the <strong>Heat-Regulating Centre</strong> in the hypothalamus takes automatic action.
+            </p>
+            
+            <p class="reveal-text">
+                🔥 <strong>If body temperature rises:</strong> The nerves that usually keep blood vessels tight relax. This causes <strong>passive dilation</strong> (widening) of blood vessels in the skin, bringing hot blood to the surface to cool off. Sweat glands get to work. Also, the body stops shivering and reduces the production of heat-generating hormones like thyroxine and adrenaline.
+            </p>
+
+            <p class="reveal-text">
+                ❄️ <strong>If body temperature falls:</strong> The centre sends impulses to reduce heat loss. Blood vessels on the surface <strong>constrict</strong> (tighten) to keep blood deep inside. Sweating stops. You might start shivering, which generates heat!
+            </p>
+
+            <!-- Measuring Ranges -->
+            <p class="reveal-text text-yellow-400 font-bold mt-12 mb-4">
+                Next, let’s look at the Normal Ranges for measuring body temperature.
+            </p>
+
+            <p class="reveal-text">
+                It is important to note that no single temperature is normal for everyone. However, generally accepted ranges are:
+            </p>
+
+            <ul class="reveal-text list-none space-y-4 ml-2 border-l-4 border-yellow-500 pl-6">
+                <li>✅ <strong>Acceptable Range:</strong> 36°C – 37°C</li>
+                <li>👄 <strong>Oral (Mouth):</strong> 36.1°C – 37.5°C (Average is 37°C)</li>
+                <li>🍑 <strong>Rectal:</strong> 36.1°C – 38.1°C</li>
+                <li>💪 <strong>Axillary (Armpit):</strong> 35.5°C – 36.4°C</li>
+                <li>👂 <strong>Tympanic (Ear):</strong> 36.4°C – 38.1°C</li>
+            </ul>
+
+            <!-- Factors Increasing Heat -->
+            <p class="reveal-text text-yellow-400 font-bold mt-12 mb-4">
+                Now that we understand the numbers, let’s talk about Factors Increasing Heat Production.
+            </p>
+
+            <p class="reveal-text">
+                Several things can make you hotter:
+            </p>
+
+            <p class="reveal-text">
+                🏋️‍♀️ <strong>Muscular Activity:</strong> Exercise increases tissue metabolism, which creates heat. Shivering counts as muscular activity too!
+            </p>
+            
+            <p class="reveal-text">
+                🍔 <strong>Ingestion of Food:</strong> Just like putting fuel in a car, eating increases the fuel supply, increasing body heat.
+            </p>
+
+            <p class="reveal-text">
+                ⏰ <strong>Time of Day:</strong> Your temperature is usually highest in the late afternoon or early evening.
+            </p>
+
+            <p class="reveal-text">
+                😨 <strong>Emotion:</strong> Strong emotions stimulate the sympathetic nervous system. This releases epinephrine and norepinephrine, which boost metabolism and heat production.
+            </p>
+
+            <p class="reveal-text">
+                🧪 <strong>Hormones:</strong> An increase in thyroxine from the thyroid gland stimulates heat production.
+            </p>
+
+            <p class="reveal-text">
+                🦠 <strong>Infections or Diseases:</strong> Infection is the most common cause of a high temperature. Conditions like dehydration or trauma can also interfere with temperature regulation.
+            </p>
+
+            <p class="reveal-text">
+                🌡️ <strong>Environment:</strong> A hot room or a hot bath will raise your temperature. Interestingly, if you stay in the cold for a long time, your body <strong>acclimatizes</strong> (adapts) by increasing thyroid activity to keep you warm without needing to shiver as much.
+            </p>
+
+            <p class="reveal-text">
+                🤰 <strong>Menstruation and Pregnancy:</strong> During ovulation, a woman's temperature may rise by 0.3°C and fall just before menstruation. Also, the first 3 to 4 months of pregnancy show a slight rise in temperature, which drops slightly below normal later, returning to normal after childbirth.
+            </p>
+
+            <!-- Factors Decreasing Heat -->
+            <p class="reveal-text text-yellow-400 font-bold mt-12 mb-4">
+                At this point, it’s important to consider Factors Decreasing Heat Production.
+            </p>
+
+            <p class="reveal-text">
+                🛌 <strong>Prolonged Illness:</strong> Because muscles are used less, less heat is produced.
+            </p>
+
+            <p class="reveal-text">
+                🍽️ <strong>Fasting:</strong> No fuel means less heat production.
+            </p>
+
+            <p class="reveal-text">
+                💤 <strong>Sleep:</strong> Since the body is less active, temperature lowers.
+            </p>
+
+            <p class="reveal-text">
+                🧠 <strong>Depression of the Nervous System:</strong> Mental depression, unconsciousness, or narcotic drugs slow down body activity, decreasing heat.
+            </p>
+
+            <p class="reveal-text">
+                🌅 <strong>Time of Day:</strong> Body temperature is usually lowest in the morning.
+            </p>
+
+            <p class="reveal-text">
+                👴 <strong>Age:</strong> Young children have unstable temperatures because their nervous systems are immature. In the elderly, temperature is often subnormal (low) because they are less active and have weaker circulation. Old people tolerate extremes of temperature poorly.
+            </p>
+
+            <!-- Disorders: Hyperthermia -->
+            <p class="reveal-text text-yellow-400 font-bold mt-12 mb-4">
+                Let’s now dive into Disorders of Body Temperature.
+            </p>
+
+            <p class="reveal-text">
+                We classify these as either an elevation (going up) or reduction (going down) from the normal range.
+            </p>
+
+            <p class="reveal-text">
+                First, let's look at <strong>Hyperthermia</strong>. This is an elevation of body temperature above normal. It happens when tissue is injured, or when heat production is faster than heat loss. 🌡️📈
+            </p>
+
+            <p class="reveal-text">
+                <strong>Causes include:</strong> Invasion of micro-organisms (infection), inflammation, toxic conditions, continuous pain, extreme nervousness, and emotional stress. Common infections like pneumonia or wound infections are frequent culprits.
+            </p>
+
+            <p class="reveal-text">
+                We can categorize <strong>Types of Fever</strong> based on how the temperature behaves:
+            </p>
+
+            <ul class="reveal-text list-disc ml-6 space-y-4 marker:text-yellow-500">
+                <li><strong>Constant (Continuous) Fever:</strong> The temperature stays high and changes very little (less than 1.2°C) over 24 hours.</li>
+                <li><strong>Remittent Fever:</strong> The temperature varies by <em>more</em> than 1.1°C (2°F) in 24 hours, but the lowest point is still not normal—it's still a fever.</li>
+                <li><strong>Intermittent Fever (Hectic/Swinging):</strong> The temperature swings wildly from normal (or below normal) to high fever at intervals of one, two, or three days.</li>
+                <li><strong>Irregular Fever:</strong> This doesn't fit the other groups but shows characteristics of some or all of them.</li>
+            </ul>
+
+            <p class="reveal-text">
+                <strong>Clinical Manifestations (What you see):</strong><br>
+                The fever might start suddenly or gradually. If gradual, the patient feels chilly, tired (malaise), and has a headache. If sudden, they might have severe chills, nausea, and vomiting. The skin becomes hot and flushed. 🥵
+            </p>
+
+            <p class="reveal-text text-red-400">
+                ⚠️ Warning: If the temperature rises above <strong>40.5°C</strong>, cellular damage can occur. The hypothalamus might stop working properly, leading to a deadly spiral of increasing fever.
+            </p>
+
+            <p class="reveal-text">
+                <strong>Nursing Management for Hyperthermia:</strong><br>
+                Nurses help by exposing the patient to air (removing extra clothes, fanning) to increase heat loss. They must administer prescribed antibiotics and antipyretics (fever reducers), ensure psychological support, and offer tepid sponging or cold drinks. Food and fluid are crucial because the high metabolism burns up the patient's resources.
+            </p>
+
+            <!-- Disorders: Hypothermia -->
+            <p class="reveal-text text-yellow-400 font-bold mt-12 mb-4">
+                Finally, let's look at Hypothermia.
+            </p>
+
+            <p class="reveal-text">
+                <strong>Hypothermia</strong> is when the patient's temperature falls <em>below</em> normal due to cold exposure. This is often seen in neonates (newborns) or the elderly because their regulation systems are weak. ❄️
+            </p>
+
+            <p class="reveal-text">
+                <strong>Causes include:</strong> Extreme cold exposure, lowered metabolism, decreased activity (common in the elderly), heavy sedation, or circulatory failure.
+            </p>
+
+            <p class="reveal-text">
+                <strong>Clinical Manifestations:</strong><br>
+                At first, you see shivering. But as the core temperature drops below <strong>34°C</strong>, shivering stops! Muscle weakness sets in, and the person becomes confused (deterioration in mental status). The skin feels cold and clammy. Circulatory collapse and shock may follow.
+            </p>
+
+            <p class="reveal-text">
+                <strong>Nursing Management for Hypothermia:</strong><br>
+                Monitoring vital signs is key. <strong>Rewarming</strong> must be done <em>gradually</em>—too fast can cause shock. Use hot drinks, remove extra linen, and close windows. Encourage activity to generate heat.
+            </p>
+
+            <p class="reveal-text">
+                <strong>Nursing Diagnosis Examples:</strong><br>
+                "Hyperthermia related to inflammatory response" or "Hypothermia related to inflammatory response."
+            </p>
+
+            <!-- VIP SECTION (Continuous) -->
+            <div class="mt-16 pt-8 border-t border-gray-800 reveal-text">
+                <p class="mb-6">
+                    That concludes our lecture on temperature control. 
+                    <span class="text-yellow-400 font-bold text-2xl block mt-8 mb-4">🚀 Join our VIP!</span>
+                    If you're yet to, for more study materials and other bonuses (worth #115,000). For more details click below.
+                </p>
+
+                <div class="flex flex-col items-center justify-center space-y-4 mt-8 mb-12">
+                    <div class="text-4xl animate-bounce">👇</div>
+                    
+                    <a href="https://tinyurl.com/2dbtvx2b" target="_blank" class="vip-btn inline-block bg-gradient-to-r from-yellow-500 to-orange-500 text-black font-bold text-xl py-4 px-12 rounded-full transform transition hover:scale-105 hover:from-yellow-400 hover:to-orange-400 no-underline shadow-lg">
+                        Click Here
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Scroll Progress Bar Logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // Text Reveal Animation Logic
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: "0px",
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                        // Optional: Stop observing once revealed if you want it to happen only once
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal-text');
+            revealElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+  </html>
